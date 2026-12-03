@@ -1,7 +1,22 @@
 
-/* =================================
-   1. GENERAL SETTINGS
-================================= */
+/* ==========================================
+   CYBERPUNK NEO
+   FUTURISTIC MUSIC EXPERIENCE
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+    --bg: #070711;
+    --panel: #111124;
+    --card: #19192e;
+    --pink: #ff2bd6;
+    --cyan: #00f5ff;
+    --purple: #8b35ff;
+    --white: #f5f3ff;
+    --muted: #9996b8;
+    --line: rgba(139, 53, 255, .25);
+}
 
 * {
     margin: 0;
@@ -11,362 +26,417 @@
 
 body {
     min-height: 100vh;
-    font-family: Georgia, serif;
-    background-color: #f7f0df;
-
-    background-image:
-        radial-gradient(circle, #bd9656 1px, transparent 1.5px),
-        linear-gradient(135deg, #f7f0df, #e5eee6);
-
-    background-size: 28px 28px, cover;
-
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 35px 15px;
-    color: #123c4a;
+    padding: 40px 15px;
+    font-family: 'Rajdhani', sans-serif;
+    color: var(--white);
+    background:
+        radial-gradient(ellipse at 10% 10%, #48107855, transparent 38%),
+        radial-gradient(ellipse at 90% 85%, #005d7950, transparent 38%),
+        linear-gradient(135deg, #070711, #0b0b1d 55%, #080817);
+    overflow-x: hidden;
 }
 
-/* =================================
-   2. MAIN CONTAINER
-================================= */
+/* FUTURISTIC GRID */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: .13;
+    background-image:
+        linear-gradient(#8b35ff 1px, transparent 1px),
+        linear-gradient(90deg, #8b35ff 1px, transparent 1px);
+    background-size: 45px 45px;
+    mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+/* MAIN PLAYER */
 
 .container {
-    width: 100%;
-    max-width: 430px;
-    background: #fffdf6;
-    padding: 30px;
-    border-radius: 22px;
-    border: 2px solid #bd9656;
-
-    box-shadow:
-        0 15px 40px rgba(18, 60, 74, 0.15),
-        inset 0 0 0 5px #f7f0df;
-
     position: relative;
+    isolation: isolate;
+    width: 100%;
+    max-width: 460px;
+    padding: 32px;
+    border: 1px solid #8b35ff70;
+    border-radius: 24px;
+    background: linear-gradient(
+        145deg,
+        rgba(25, 22, 49, .96),
+        rgba(8, 8, 20, .97)
+    );
+    box-shadow:
+        0 0 25px #8b35ff25,
+        0 0 70px #ff2bd615,
+        inset 0 0 35px #8b35ff0b;
     overflow: hidden;
+    backdrop-filter: blur(20px);
+    animation: enter 0.8s ease;
 }
 
-/* Decorative top border */
+/* Animated top laser */
 
 .container::before {
     content: "";
     position: absolute;
     top: 0;
-    left: 0;
+    left: -100%;
     width: 100%;
-    height: 8px;
-
+    height: 2px;
     background: linear-gradient(
         90deg,
-        #a74738,
-        #bd9656,
-        #5ba9a3,
-        #236b78,
-        #a74738
+        transparent,
+        var(--cyan),
+        var(--pink),
+        transparent
     );
+    animation: laser 4s linear infinite;
+    z-index: 2;
 }
 
-/* =================================
-   3. HEADER
-================================= */
-
-.header {
-    text-align: center;
-    margin-bottom: 28px;
-}
-
-.header h1 {
-    color: #123c4a;
-    font-size: 27px;
-    margin-bottom: 8px;
-}
-
-.header p {
-    color: #8b7654;
-    font-style: italic;
-    font-size: 14px;
-}
-
-/* =================================
-   4. ALBUM SECTION
-================================= */
-
-.album-section {
-    text-align: center;
-    padding: 15px 0;
-}
-
-/* Album Cover */
-
-.album-cover {
-    width: 210px;
-    height: 210px;
-    margin: auto;
-    padding: 7px;
-
-    background: #bd9656;
-    border-radius: 18px;
-
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
-
-    position: relative;
-}
-
-.album-cover::before {
+.container::after {
     content: "";
     position: absolute;
-    inset: -7px;
-    border: 2px solid #5ba9a3;
-    border-radius: 22px;
+    width: 180px;
+    height: 180px;
+    right: -110px;
+    top: 150px;
+    border-radius: 50%;
+    background: #8b35ff15;
+    filter: blur(55px);
+    pointer-events: none;
     z-index: -1;
 }
 
+@keyframes laser {
+    to { left: 100%; }
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* HEADER */
+
+.header {
+    position: relative;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(19px, 5vw, 24px);
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: var(--cyan);
+    text-shadow:
+        0 0 8px var(--cyan),
+        0 0 25px #00f5ff70;
+}
+
+.header p {
+    margin-top: 9px;
+    color: var(--pink);
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
+/* ALBUM */
+
+.album-section {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.album-cover {
+    position: relative;
+    width: 235px;
+    height: 235px;
+    margin: auto;
+    padding: 5px;
+    border-radius: 19px;
+    background: linear-gradient(
+        135deg,
+        var(--pink),
+        var(--purple),
+        var(--cyan)
+    );
+    box-shadow:
+        0 0 12px var(--pink),
+        0 0 30px #8b35ff80,
+        0 0 60px #00f5ff20;
+    overflow: hidden;
+    transition: transform .4s, box-shadow .4s;
+}
+
+.album-cover:hover {
+    transform: scale(1.045) rotate(-1deg);
+    box-shadow:
+        0 0 20px var(--cyan),
+        0 0 45px var(--pink),
+        0 0 80px #8b35ff70;
+}
+
 .album-cover img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    border-radius: 12px;
+    border-radius: 15px;
 }
 
-/* Song Information */
+/* SONG INFO */
 
-.album-section h2 {
-    margin-top: 22px;
-    font-size: 22px;
-    color: #123c4a;
+#song-title {
+    margin-top: 20px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--white);
+    text-shadow: 0 0 12px #8b35ff;
 }
 
-.album-section p {
+#artist-name {
     margin-top: 7px;
-    color: #8b7654;
-    font-size: 15px;
+    font-size: 17px;
+    color: var(--cyan);
+    text-shadow: 0 0 10px #00f5ff55;
 }
 
-/* =================================
-   5. SOUND WAVES
-================================= */
+/* EQUALIZER */
 
 .sound-waves {
-    height: 42px;
     display: flex;
     justify-content: center;
     align-items: center;
     gap: 5px;
-    margin: 15px auto;
+    height: 40px;
+    margin: 15px 0;
 }
 
 .sound-waves span {
-    width: 5px;
-    height: 8px;
+    display: block;
+    width: 4px;
+    height: 7px;
     border-radius: 5px;
-    background: #bd9656;
+    background: var(--pink);
+    box-shadow: 0 0 10px var(--pink);
 }
 
 .container.is-playing .sound-waves span {
-    animation: wave-motion 0.8s ease-in-out infinite alternate;
+    animation: equalizer .55s ease-in-out infinite alternate;
 }
 
-.sound-waves span:nth-child(2) {
-    animation-delay: 0.15s;
+.sound-waves span:nth-child(2n) {
+    background: var(--cyan);
+    box-shadow: 0 0 10px var(--cyan);
 }
 
-.sound-waves span:nth-child(3) {
-    animation-delay: 0.3s;
+.sound-waves span:nth-child(2) { animation-delay: .10s; }
+.sound-waves span:nth-child(3) { animation-delay: .20s; }
+.sound-waves span:nth-child(4) { animation-delay: .30s; }
+.sound-waves span:nth-child(5) { animation-delay: .15s; }
+.sound-waves span:nth-child(6) { animation-delay: .25s; }
+.sound-waves span:nth-child(7) { animation-delay: .35s; }
+
+@keyframes equalizer {
+    from { height: 6px; }
+    to { height: 32px; }
 }
 
-.sound-waves span:nth-child(4) {
-    animation-delay: 0.45s;
-}
+/* PROGRESS */
 
-.sound-waves span:nth-child(5) {
-    animation-delay: 0.3s;
-}
-
-.sound-waves span:nth-child(6) {
-    animation-delay: 0.15s;
-}
-
-.sound-waves span:nth-child(7) {
-    animation-delay: 0.05s;
-}
-
-@keyframes wave-motion {
-    from {
-        height: 8px;
-    }
-
-    to {
-        height: 36px;
-    }
-}
-
-/* =================================
-   6. PLAYER CONTROLS
-================================= */
-
-.player-controls {
+.progress-section {
     margin-top: 20px;
 }
 
-/* Progress Bar */
-
-.progress-section input {
+#progress-bar {
+    display: block;
     width: 100%;
-    accent-color: #236b78;
+    height: 6px;
+    accent-color: var(--pink);
     cursor: pointer;
 }
 
 .time-container {
     display: flex;
     justify-content: space-between;
-    margin-top: 8px;
-    font-size: 12px;
-    color: #8b7654;
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
 }
 
-/* =================================
-   7. BUTTONS
-================================= */
+/* BUTTONS */
 
 .buttons {
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: 22px;
-    margin: 25px 0;
+    justify-content: center;
+    gap: 25px;
+    margin: 27px 0;
 }
 
 .buttons button {
-    width: 48px;
-    height: 48px;
-    border: none;
+    width: 49px;
+    height: 49px;
+    border: 1px solid #00f5ff80;
     border-radius: 50%;
-    background: #236b78;
-    color: white;
+    background: #101a2a;
+    color: var(--cyan);
     font-size: 20px;
     cursor: pointer;
-    transition: 0.3s;
-}
-
-.buttons button:nth-child(2) {
-    width: 62px;
-    height: 62px;
-    background: #bd9656;
-    font-size: 25px;
+    transition: .3s ease;
+    box-shadow: 0 0 12px #00f5ff25;
 }
 
 .buttons button:hover {
-    background: #a74738;
-    transform: scale(1.08);
+    color: #070711;
+    background: var(--cyan);
+    box-shadow:
+        0 0 15px var(--cyan),
+        0 0 35px #00f5ff80;
+    transform: translateY(-3px) scale(1.08);
 }
 
-/* =================================
-   8. VOLUME
-================================= */
+#play-btn {
+    width: 67px;
+    height: 67px;
+    border: none;
+    color: #080817;
+    font-size: 26px;
+    background: linear-gradient(135deg, var(--pink), var(--purple));
+    box-shadow:
+        0 0 15px var(--pink),
+        0 0 35px #8b35ff80;
+}
+
+#play-btn:hover {
+    color: #070711;
+    background: var(--cyan);
+    box-shadow:
+        0 0 20px var(--cyan),
+        0 0 45px #00f5ff80;
+    transform: scale(1.12);
+}
+
+/* VOLUME */
 
 .volume-section {
     display: flex;
+    justify-content: center;
     align-items: center;
     gap: 12px;
-    justify-content: center;
-    margin-top: 15px;
+    margin: 20px 0;
+    color: var(--cyan);
+    font-size: 15px;
 }
 
-.volume-section label {
-    font-size: 14px;
-    color: #123c4a;
-}
-
-.volume-section input {
-    width: 120px;
-    accent-color: #236b78;
+#volume {
+    width: 130px;
     cursor: pointer;
+    accent-color: var(--pink);
 }
 
-/* =================================
-   9. PLAYLIST
-================================= */
+/* PLAYLIST */
 
 .playlist {
-    margin-top: 30px;
-    border-top: 1px solid #e9dcc0;
-    padding-top: 20px;
+    margin-top: 27px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line);
 }
 
 .playlist h2 {
-    text-align: center;
-    color: #123c4a;
-    font-size: 20px;
-    margin-bottom: 15px;
+    margin-bottom: 16px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--pink);
+    text-shadow: 0 0 10px #ff2bd655;
 }
 
-.playlist ul {
+#playlist-list {
     list-style: none;
 }
 
-.playlist li {
-    padding: 13px;
-    margin-bottom: 9px;
-    background: #f7f0df;
-    border-left: 4px solid #bd9656;
-    border-radius: 8px;
-    color: #123c4a;
-    font-size: 13px;
+#playlist-list li {
+    position: relative;
+    padding: 13px 15px;
+    margin-bottom: 10px;
+    border: 1px solid #8b35ff40;
+    border-radius: 11px;
+    background: linear-gradient(100deg, #19192e, #101525);
+    color: var(--muted);
+    font-size: 15px;
     cursor: pointer;
-    transition: 0.3s;
+    transition: .3s ease;
 }
 
-.playlist li:hover {
-    background: #dcece6;
-    transform: translateX(4px);
+#playlist-list li:hover {
+    border-color: var(--cyan);
+    color: var(--cyan);
+    background: #102333;
+    box-shadow:
+        0 0 12px #00f5ff20,
+        inset 0 0 15px #00f5ff08;
+    transform: translateX(5px);
 }
 
-/* =================================
-   10. FOOTER
-================================= */
+/* FOOTER */
 
 footer {
-    text-align: center;
     margin-top: 25px;
-    color: #8b7654;
+    text-align: center;
+    color: var(--muted);
     font-size: 12px;
-    font-style: italic;
+    letter-spacing: 2px;
 }
 
-/* =================================
-   11. RESPONSIVE DESIGN
-================================= */
+/* MOBILE */
 
-@media (max-width: 450px) {
-
-    .container {
-        padding: 22px;
+@media (max-width: 480px) {
+    body {
+        padding: 20px 12px;
     }
 
-    .header h1 {
-        font-size: 23px;
+    .container {
+        padding: 22px 17px;
     }
 
     .album-cover {
-        width: 185px;
-        height: 185px;
+        width: 190px;
+        height: 190px;
     }
 
+    .header h1 {
+        font-size: 19px;
+    }
+
+    .buttons {
+        gap: 18px;
+    }
 }
 
-/* =================================
-   12. REDUCED MOTION
-================================= */
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
-
-    .sound-waves span {
+    *,
+    *::before,
+    *::after {
         animation: none !important;
-    }
-
-    * {
         transition: none !important;
     }
-
 }
