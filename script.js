@@ -42,11 +42,21 @@ async function loadSongs() {
             loadSong(0);
         }
 
-    } catch (error) {
+   } catch (error) {
 
-        console.error("Error loading songs:", error);
+    console.error("Error loading songs:", error);
 
-    }
+    songTitle.textContent = "Unable to load songs";
+    artistName.textContent = "Please try again later";
+
+    playlistList.innerHTML =
+        "<li>Sorry, the playlist could not be loaded.</li>";
+
+    playBtn.disabled = true;
+    nextBtn.disabled = true;
+    prevBtn.disabled = true;
+
+}
 
 }
 
