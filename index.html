@@ -8,16 +8,12 @@
 
     <title>Mini Music Player</title>
 
-    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
-
-    <!-- JavaScript -->
     <script src="script.js" defer></script>
 </head>
 
 <body>
 
-    <!-- Main Container -->
     <div class="container">
 
         <!-- Header -->
@@ -29,16 +25,27 @@
         <!-- Music Player -->
         <main class="music-player">
 
-            <!-- Album Cover -->
+            <!-- Album Section -->
             <section class="album-section">
 
-               <div class="album-cover">
-    <img
-        id="album-image"
-        src="images/cover1.png"
-        alt="Album Cover"
-    >
-</div>
+                <div class="album-cover">
+                    <img
+                        id="album-image"
+                        src="images/cover1.png"
+                        alt="Album Cover"
+                    >
+                </div>
+
+                <!-- Sound Waves -->
+                <div class="sound-waves">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
 
                 <h2 id="song-title">Choose a Song</h2>
 
@@ -70,17 +77,11 @@
                 <!-- Music Buttons -->
                 <div class="buttons">
 
-                    <button id="prev-btn" type="button">
-                        ⏮
-                    </button>
+                    <button id="prev-btn" type="button">⏮</button>
 
-                    <button id="play-btn" type="button">
-                        ▶
-                    </button>
+                    <button id="play-btn" type="button">▶</button>
 
-                    <button id="next-btn" type="button">
-                        ⏭
-                    </button>
+                    <button id="next-btn" type="button">⏭</button>
 
                 </div>
 
@@ -109,11 +110,7 @@
 
             <h2>My Playlist</h2>
 
-            <ul id="playlist-list">
-
-                <!-- Songs will be added with JavaScript -->
-
-            </ul>
+            <ul id="playlist-list"></ul>
 
         </section>
 

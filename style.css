@@ -1,7 +1,7 @@
 
-/* ========================================
-   1. GLOBAL SETTINGS
-======================================== */
+/* =================================
+   1. GENERAL SETTINGS
+================================= */
 
 * {
     margin: 0;
@@ -9,356 +9,339 @@
     box-sizing: border-box;
 }
 
-:root {
-    --pink-light: #fff0f5;
-    --pink: #f4a7c5;
-    --pink-dark: #d96b99;
-    --pink-deep: #b84f7c;
-    --text: #70445a;
-    --text-light: #a4778d;
-    --white: #ffffff;
-}
-
 body {
-    font-family: 'Poppins', 'Segoe UI', sans-serif;
     min-height: 100vh;
+    font-family: Georgia, serif;
+    background-color: #f7f0df;
 
-    background: linear-gradient(
-        135deg,
-        #fff0f5,
-        #fce1e8,
-        #f8c8dc,
-        #f4b6d2
-    );
+    background-image:
+        radial-gradient(circle, #bd9656 1px, transparent 1.5px),
+        linear-gradient(135deg, #f7f0df, #e5eee6);
 
-    color: var(--text);
+    background-size: 28px 28px, cover;
 
     display: flex;
     justify-content: center;
     align-items: center;
-
     padding: 35px 15px;
+    color: #123c4a;
 }
 
-/* ========================================
+/* =================================
    2. MAIN CONTAINER
-======================================== */
+================================= */
 
 .container {
     width: 100%;
-    max-width: 460px;
-
+    max-width: 430px;
+    background: #fffdf6;
     padding: 30px;
-
-    background: rgba(255, 255, 255, 0.65);
-
-    border: 1px solid rgba(255, 255, 255, 0.8);
-
-    border-radius: 30px;
-
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
+    border-radius: 22px;
+    border: 2px solid #bd9656;
 
     box-shadow:
-        0 20px 60px rgba(184, 79, 124, 0.15),
-        0 5px 15px rgba(255, 255, 255, 0.5);
+        0 15px 40px rgba(18, 60, 74, 0.15),
+        inset 0 0 0 5px #f7f0df;
 
-    animation: fadeIn 0.8s ease;
+    position: relative;
+    overflow: hidden;
 }
 
-/* ========================================
+/* Decorative top border */
+
+.container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+
+    background: linear-gradient(
+        90deg,
+        #a74738,
+        #bd9656,
+        #5ba9a3,
+        #236b78,
+        #a74738
+    );
+}
+
+/* =================================
    3. HEADER
-======================================== */
+================================= */
 
 .header {
     text-align: center;
-    margin-bottom: 30px;
+    margin-bottom: 28px;
 }
 
 .header h1 {
+    color: #123c4a;
     font-size: 27px;
-    font-weight: 700;
-
-    color: var(--pink-deep);
-
     margin-bottom: 8px;
 }
 
 .header p {
+    color: #8b7654;
+    font-style: italic;
     font-size: 14px;
-    color: var(--text-light);
-    letter-spacing: 1px;
 }
 
-/* ========================================
-   4. ALBUM COVER
-======================================== */
+/* =================================
+   4. ALBUM SECTION
+================================= */
 
 .album-section {
     text-align: center;
+    padding: 15px 0;
 }
 
+/* Album Cover */
+
 .album-cover {
-    width: 230px;
-    height: 230px;
+    width: 210px;
+    height: 210px;
+    margin: auto;
+    padding: 7px;
 
-    margin: 0 auto 25px;
+    background: #bd9656;
+    border-radius: 18px;
 
-    border-radius: 28px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
 
-    background: linear-gradient(
-        135deg,
-        #ffd6e7,
-        #f4a7c5,
-        #d96b99
-    );
+    position: relative;
+}
 
+.album-cover::before {
+    content: "";
+    position: absolute;
+    inset: -7px;
+    border: 2px solid #5ba9a3;
+    border-radius: 22px;
+    z-index: -1;
+}
+
+.album-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Song Information */
+
+.album-section h2 {
+    margin-top: 22px;
+    font-size: 22px;
+    color: #123c4a;
+}
+
+.album-section p {
+    margin-top: 7px;
+    color: #8b7654;
+    font-size: 15px;
+}
+
+/* =================================
+   5. SOUND WAVES
+================================= */
+
+.sound-waves {
+    height: 42px;
     display: flex;
     justify-content: center;
     align-items: center;
-
-    font-size: 85px;
-
-    box-shadow:
-        0 15px 35px rgba(217, 107, 153, 0.3);
-
-    transition: transform 0.4s ease;
+    gap: 5px;
+    margin: 15px auto;
 }
 
-.album-cover:hover {
-    transform: scale(1.04) rotate(2deg);
+.sound-waves span {
+    width: 5px;
+    height: 8px;
+    border-radius: 5px;
+    background: #bd9656;
 }
 
-#song-title {
-    font-size: 23px;
-    font-weight: 700;
-    color: var(--text);
-
-    margin-bottom: 8px;
+.container.is-playing .sound-waves span {
+    animation: wave-motion 0.8s ease-in-out infinite alternate;
 }
 
-#artist-name {
-    font-size: 14px;
-    color: var(--text-light);
+.sound-waves span:nth-child(2) {
+    animation-delay: 0.15s;
 }
 
-/* ========================================
-   5. PLAYER CONTROLS
-======================================== */
+.sound-waves span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.sound-waves span:nth-child(4) {
+    animation-delay: 0.45s;
+}
+
+.sound-waves span:nth-child(5) {
+    animation-delay: 0.3s;
+}
+
+.sound-waves span:nth-child(6) {
+    animation-delay: 0.15s;
+}
+
+.sound-waves span:nth-child(7) {
+    animation-delay: 0.05s;
+}
+
+@keyframes wave-motion {
+    from {
+        height: 8px;
+    }
+
+    to {
+        height: 36px;
+    }
+}
+
+/* =================================
+   6. PLAYER CONTROLS
+================================= */
 
 .player-controls {
-    margin-top: 30px;
+    margin-top: 20px;
 }
 
 /* Progress Bar */
 
-.progress-section {
-    margin-bottom: 25px;
-}
-
-#progress-bar {
+.progress-section input {
     width: 100%;
-    height: 7px;
-
-    accent-color: var(--pink-dark);
-
+    accent-color: #236b78;
     cursor: pointer;
 }
 
 .time-container {
     display: flex;
     justify-content: space-between;
-
-    margin-top: 9px;
-
-    color: var(--text-light);
+    margin-top: 8px;
     font-size: 12px;
+    color: #8b7654;
 }
 
-/* ========================================
-   6. MUSIC BUTTONS
-======================================== */
+/* =================================
+   7. BUTTONS
+================================= */
 
 .buttons {
     display: flex;
     justify-content: center;
     align-items: center;
-
     gap: 22px;
-
-    margin-bottom: 28px;
+    margin: 25px 0;
 }
 
 .buttons button {
-    width: 50px;
-    height: 50px;
-
+    width: 48px;
+    height: 48px;
     border: none;
     border-radius: 50%;
-
-    background: #ffe0ec;
-    color: var(--pink-deep);
-
+    background: #236b78;
+    color: white;
     font-size: 20px;
-
     cursor: pointer;
+    transition: 0.3s;
+}
 
-    box-shadow: 0 5px 15px rgba(217, 107, 153, 0.15);
-
-    transition: all 0.3s ease;
+.buttons button:nth-child(2) {
+    width: 62px;
+    height: 62px;
+    background: #bd9656;
+    font-size: 25px;
 }
 
 .buttons button:hover {
-    background: var(--pink-dark);
-    color: white;
-
-    transform: translateY(-4px);
-
-    box-shadow: 0 8px 20px rgba(217, 107, 153, 0.3);
+    background: #a74738;
+    transform: scale(1.08);
 }
 
-#play-btn {
-    width: 68px;
-    height: 68px;
-
-    background: linear-gradient(
-        135deg,
-        #f4a7c5,
-        #d96b99
-    );
-
-    color: white;
-
-    font-size: 26px;
-
-    box-shadow: 0 8px 22px rgba(217, 107, 153, 0.35);
-}
-
-#play-btn:hover {
-    background: linear-gradient(
-        135deg,
-        #d96b99,
-        #b84f7c
-    );
-
-    transform: scale(1.1);
-}
-
-/* ========================================
-   7. VOLUME
-======================================== */
+/* =================================
+   8. VOLUME
+================================= */
 
 .volume-section {
     display: flex;
     align-items: center;
-    justify-content: center;
-
     gap: 12px;
-
-    color: var(--text);
-    font-size: 14px;
-    font-weight: 600;
+    justify-content: center;
+    margin-top: 15px;
 }
 
-#volume {
-    width: 125px;
+.volume-section label {
+    font-size: 14px;
+    color: #123c4a;
+}
 
-    accent-color: var(--pink-dark);
-
+.volume-section input {
+    width: 120px;
+    accent-color: #236b78;
     cursor: pointer;
 }
 
-/* ========================================
-   8. PLAYLIST
-======================================== */
+/* =================================
+   9. PLAYLIST
+================================= */
 
 .playlist {
-    margin-top: 35px;
+    margin-top: 30px;
+    border-top: 1px solid #e9dcc0;
+    padding-top: 20px;
 }
 
 .playlist h2 {
+    text-align: center;
+    color: #123c4a;
     font-size: 20px;
-    font-weight: 700;
-
-    color: var(--pink-deep);
-
-    margin-bottom: 18px;
+    margin-bottom: 15px;
 }
 
-#playlist-list {
+.playlist ul {
     list-style: none;
 }
 
-#playlist-list li {
-    padding: 14px 16px;
-
-    margin-bottom: 10px;
-
-    background: rgba(255, 255, 255, 0.65);
-
-    border: 1px solid rgba(244, 167, 197, 0.2);
-
-    border-radius: 15px;
-
-    color: var(--text);
-
+.playlist li {
+    padding: 13px;
+    margin-bottom: 9px;
+    background: #f7f0df;
+    border-left: 4px solid #bd9656;
+    border-radius: 8px;
+    color: #123c4a;
+    font-size: 13px;
     cursor: pointer;
-
-    transition: all 0.3s ease;
+    transition: 0.3s;
 }
 
-#playlist-list li:hover {
-    background: #ffe0ec;
-
-    transform: translateX(5px);
-
-    box-shadow: 0 5px 15px rgba(217, 107, 153, 0.12);
+.playlist li:hover {
+    background: #dcece6;
+    transform: translateX(4px);
 }
 
-/* ========================================
-   9. FOOTER
-======================================== */
+/* =================================
+   10. FOOTER
+================================= */
 
 footer {
     text-align: center;
-
-    margin-top: 30px;
-
-    color: var(--text-light);
+    margin-top: 25px;
+    color: #8b7654;
     font-size: 12px;
-
-    letter-spacing: 1px;
+    font-style: italic;
 }
 
-/* ========================================
-   10. ANIMATIONS
-======================================== */
-
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* ========================================
+/* =================================
    11. RESPONSIVE DESIGN
-======================================== */
+================================= */
 
-@media (max-width: 480px) {
-
-    body {
-        padding: 15px 10px;
-    }
+@media (max-width: 450px) {
 
     .container {
-        padding: 22px 18px;
-        border-radius: 24px;
+        padding: 22px;
     }
 
     .header h1 {
@@ -366,140 +349,24 @@ footer {
     }
 
     .album-cover {
-        width: 190px;
-        height: 190px;
-        font-size: 70px;
-    }
-
-    #song-title {
-        font-size: 20px;
-    }
-
-    .buttons {
-        gap: 16px;
+        width: 185px;
+        height: 185px;
     }
 
 }
 
 /* =================================
-   LUXURY PINK MUSIC PLAYER
+   12. REDUCED MOTION
 ================================= */
 
-body {
-    background:
-        radial-gradient(circle at 10% 10%, #ffffff 0%, transparent 30%),
-        radial-gradient(circle at 90% 80%, #f6a9c9 0%, transparent 35%),
-        linear-gradient(135deg, #fbd5e5, #f8bcd4, #fce8ef);
-}
+@media (prefers-reduced-motion: reduce) {
 
-/* Main glass card */
-
-.container {
-    background: rgba(255, 255, 255, 0.48);
-    border: 1px solid rgba(255, 255, 255, 0.8);
-
-    box-shadow:
-        0 25px 70px rgba(170, 65, 110, 0.18),
-        inset 0 1px 15px rgba(255, 255, 255, 0.7);
-
-    backdrop-filter: blur(25px);
-}
-
-/* Album artwork */
-
-.album-cover {
-    width: 250px;
-    height: 250px;
-
-    overflow: hidden;
-    padding: 0;
-
-    border: 5px solid rgba(255, 255, 255, 0.8);
-    border-radius: 30px;
-
-    background: #f4a7c5;
-
-    box-shadow:
-        0 15px 40px rgba(184, 79, 124, 0.3);
-}
-
-.album-cover img {
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-    display: block;
-
-    border-radius: 24px;
-
-    transition: transform 0.5s ease;
-}
-
-.album-cover:hover img {
-    transform: scale(1.08);
-}
-
-/* Song title */
-
-#song-title {
-    color: #8e315b;
-    font-size: 25px;
-    letter-spacing: 0.5px;
-}
-
-/* Playlist title */
-
-.playlist h2 {
-    color: #a83d70;
-    font-size: 21px;
-}
-
-/* Playlist items */
-
-#playlist-list li {
-    background: rgba(255, 255, 255, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.8);
-
-    border-radius: 17px;
-    padding: 15px;
-
-    box-shadow: 0 5px 15px rgba(184, 79, 124, 0.08);
-}
-
-#playlist-list li:hover {
-    background: #ffd9e8;
-    transform: translateY(-3px);
-}
-
-/* Player buttons */
-
-.buttons button {
-    box-shadow: 0 7px 18px rgba(184, 79, 124, 0.18);
-}
-
-#play-btn {
-    background: linear-gradient(135deg, #ed79aa, #c83e82);
-
-    box-shadow: 0 10px 25px rgba(200, 62, 130, 0.3);
-}
-
-/* Progress bar */
-
-#progress-bar {
-    accent-color: #c83e82;
-}
-
-/* Volume */
-
-#volume {
-    accent-color: #c83e82;
-}
-
-/* Mobile */
-
-@media (max-width: 480px) {
-    .album-cover {
-        width: 210px;
-        height: 210px;
+    .sound-waves span {
+        animation: none !important;
     }
+
+    * {
+        transition: none !important;
+    }
+
 }

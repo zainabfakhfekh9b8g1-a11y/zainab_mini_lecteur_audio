@@ -305,3 +305,25 @@ audioPlayer.addEventListener("play", () => {
     playBtn.textContent = "⏸";
 
 });
+
+/* =================================
+   14. MUSIC ANIMATIONS
+================================= */
+
+const musicContainer = document.querySelector(".container");
+
+// Start animations when music plays
+audioPlayer.addEventListener("play", () => {
+    musicContainer.classList.add("is-playing");
+});
+
+// Stop animations when music pauses
+audioPlayer.addEventListener("pause", () => {
+    musicContainer.classList.remove("is-playing");
+});
+
+// Stop animations if music ends
+audioPlayer.addEventListener("ended", () => {
+    musicContainer.classList.remove("is-playing");
+});
+
