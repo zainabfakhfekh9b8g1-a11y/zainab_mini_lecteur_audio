@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Mini Music Player</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- JavaScript -->
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <h1>♪ Mini Music Player</h1>
+            <p>Your music, your mood.</p>
+        </header>
+
+        <!-- Music Player -->
+        <main class="music-player">
+
+            <!-- Album Cover -->
+            <section class="album-section">
+
+               <div class="album-cover">
+    <img
+        id="album-image"
+        src="images/cover1.png"
+        alt="Album Cover"
+    >
+</div>
+
+                <h2 id="song-title">Choose a Song</h2>
+
+                <p id="artist-name">Unknown Artist</p>
+
+            </section>
+
+            <!-- Player Controls -->
+            <section class="player-controls">
+
+                <!-- Progress Bar -->
+                <div class="progress-section">
+
+                    <input
+                        type="range"
+                        id="progress-bar"
+                        min="0"
+                        max="100"
+                        value="0"
+                    >
+
+                    <div class="time-container">
+                        <span id="current-time">0:00</span>
+                        <span id="duration">0:00</span>
+                    </div>
+
+                </div>
+
+                <!-- Music Buttons -->
+                <div class="buttons">
+
+                    <button id="prev-btn" type="button">
+                        ⏮
+                    </button>
+
+                    <button id="play-btn" type="button">
+                        ▶
+                    </button>
+
+                    <button id="next-btn" type="button">
+                        ⏭
+                    </button>
+
+                </div>
+
+                <!-- Volume -->
+                <div class="volume-section">
+
+                    <label for="volume">Volume</label>
+
+                    <input
+                        type="range"
+                        id="volume"
+                        min="0"
+                        max="1"
+                        step="0.01"
+                        value="1"
+                    >
+
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Playlist -->
+        <section class="playlist">
+
+            <h2>My Playlist</h2>
+
+            <ul id="playlist-list">
+
+                <!-- Songs will be added with JavaScript -->
+
+            </ul>
+
+        </section>
+
+        <!-- Audio -->
+        <audio id="audio-player"></audio>
+
+        <!-- Footer -->
+        <footer>
+            <p>Made with ♡ and music</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>

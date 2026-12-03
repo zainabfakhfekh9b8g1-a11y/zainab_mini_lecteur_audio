@@ -1,0 +1,21 @@
+
+[
+    {
+        "title": "Dreamy Nights",
+        "artist": "Luna",
+        "src": "audio/song1.mp3",
+        "cover": "images/cover1.png"
+    },
+    {
+        "title": "Sweet Melody",
+        "artist": "Sarah",
+        "src": "audio/song2.mp3",
+        "cover": "images/cover2.png"
+    },
+    {
+        "title": "Pink Sky",
+        "artist": "Maya",
+        "src": "audio/song3.mp3",
+        "cover": "images/cover3.png"
+    }
+]
